@@ -1,0 +1,15 @@
+{
+  "name": "rozgaar-connect-functions",
+  "private": true,
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.1",
+    "firebase-functions": "^6.1.1"
+  },
+  "scripts": {
+    "deploy": "firebase deploy --only functions"
+  }
+}
