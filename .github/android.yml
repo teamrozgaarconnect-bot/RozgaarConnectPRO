@@ -12,10 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract project
         run: |
           unzip -o RozgaarConnect_Pro_v4.zip -d project
-          echo "Searching for Gradle wrapper..."
+          echo "Files found:"
+          find project -maxdepth 5 -type f | head -150
+          echo "Searching for Gradle wrapper:"
           find project -type f -name gradlew
 
       - name: Set up Java
@@ -24,12 +26,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build Android APK
+      - name: Build APK
         run: |
           GRADLE_FILE=$(find project -type f -name gradlew | head -n 1)
           if [ -z "$GRADLE_FILE" ]; then
-            echo "ERROR: gradlew was not found in the ZIP."
-            find project -maxdepth 5 -type f | head -100
+            echo "Gradle wrapper is missing."
             exit 1
           fi
           PROJECT_DIR=$(dirname "$GRADLE_FILE")
@@ -38,7 +39,6 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Upload APK
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Rozgaar-Connect-PRO-APK
